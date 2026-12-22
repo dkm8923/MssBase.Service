@@ -79,8 +79,9 @@ Open `http://localhost:8081` to browse Seq when running on the same machine. In 
 
 ## Building the Project
 
-Install the .NET 10 SDK. `global.json` selects the latest installed .NET 10
-feature band, even if a newer major SDK is also installed.
+Install the .NET 11 SDK. `global.json` selects the latest installed .NET 11
+feature band, even if a newer major SDK is also installed. Keep the .NET 11
+SDK and runtime updated to the latest security patch.
 
 From the solution root, build the API project with:
 
