@@ -1,0 +1,72 @@
+@page "/login"
+@layout AuthLayout
+@attribute [AllowAnonymous]
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>Sign in</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="d-flex justify-center">
+    <MudPaper Elevation="3" Class="pa-8" Style="width: 100%; max-width: 440px;">
+        <MudText Typo="Typo.h4" GutterBottom="true">Sign in</MudText>
+        <MudText Typo="Typo.body2" Class="mb-6">Use your account credentials to continue.</MudText>
+
+        @if (Error == "1")
+        {
+            <MudAlert Severity="Severity.Error" Class="mb-4">Sign-in failed. Check your email address and password, then try again.</MudAlert>
+        }
+        else if (Expired == "1")
+        {
+            <MudAlert Severity="Severity.Warning" Class="mb-4">Your session has expired. Sign in again to continue.</MudAlert>
+        }
+
+        <form method="post" action="/auth/login" class="login-form">
+            <AntiforgeryToken />
+            <input type="hidden" name="returnUrl" value="@ReturnUrl" />
+
+            <MudTextField @bind-Value="email"
+                name="email"
+                Label="Email"
+                Margin="Margin.Dense"
+                Dense="true"
+                Clearable="true"
+                Variant="Variant.Outlined"
+                Adornment="Adornment.End" 
+                AdornmentIcon="@Icons.Material.Filled.Email" 
+                AdornmentColor="Color.Primary"
+                InputType="InputType.Email"
+                AutoComplete="email"
+                Required="true"
+                AutoFocus="true" />
+
+            <MudTextField @bind-Value="password"
+                name="password"
+                Label="Password"
+                Margin="Margin.Dense"
+                Dense="true"
+                Clearable="true"
+                Variant="Variant.Outlined"
+                Adornment="Adornment.End" 
+                AdornmentIcon="@Icons.Material.Filled.Lock" 
+                AdornmentColor="Color.Primary"
+                InputType="InputType.Password"
+                AutoComplete="current-password"
+                Required="true" />
+
+            <MudButton ButtonType="ButtonType.Submit" Color="Color.Primary" Variant="Variant.Filled" FullWidth="true">Sign in</MudButton>
+        </form>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private string email = string.Empty;
+    private string password = string.Empty;
+
+    [SupplyParameterFromQuery(Name = "error")]
+    public string? Error { get; set; }
+
+    [SupplyParameterFromQuery(Name = "expired")]
+    public string? Expired { get; set; }
+
+    [SupplyParameterFromQuery(Name = "returnUrl")]
+    public string? ReturnUrl { get; set; }
+}

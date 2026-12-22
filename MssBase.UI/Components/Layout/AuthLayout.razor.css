@@ -1,0 +1,9 @@
+.auth-layout {
+    min-height: 100vh;
+    background-color: var(--mud-palette-background);
+}
+
+.auth-layout ::deep .mud-layout {
+    min-height: 100vh;
+    background-color: var(--mud-palette-background);
+}
